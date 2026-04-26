@@ -1,8 +1,17 @@
+import { useNavigate } from "react-router";
 import { useState } from "react";
+import Login from "../Login";
+import Register from "../Register";
 import logo from "../../assests/logo.png";
 
 const SearchBar = () => {
   const [search, setSearch] = useState("");
+
+  const navigate = useNavigate();
+
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
 
   return (
     <>
@@ -41,8 +50,105 @@ const SearchBar = () => {
       </div>
       <div className="flex text-white text-[20px] justify-between items-center p-2 cursor-pointer">
         <div>
-          <i className="fa-solid fa-bars mr-2"></i></div>
-          {/* Shop By Categories</div>
+          <div>
+            <i className="fa-solid fa-bars mr-2"></i>
+          </div>
+        </div>
+        <div className="flex gap-10 text-[23px] font-bold">
+          <div onClick={() => navigate("/")}>Home</div>
+
+          <div className="relative">
+            <div onClick={() => navigate("/category")}>
+              Categories
+            </div>
+
+            {/* {openMenu === "cat" && (
+              <div className="absolute z-50 bg-white text-[#acaeb0] mt-2 w-40 rounded shadow">
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/category/men")}
+                >
+                  Men
+                </div>
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/category/women")}
+                >
+                  Women
+                </div>
+              </div>
+            )} */}
+          </div>
+
+          <div className="relative">
+            <div
+              onClick={() => setOpenMenu(openMenu === "prod" ? null : "prod")}
+            >
+              Products
+            </div>
+
+            {openMenu === "prod" && (
+              <div className="absolute z-50 bg-white text-[#acaeb0] mt-2 w-40 rounded shadow">
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/products/new")}
+                >
+                  New Arrivals
+                </div>
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/products/popular")}
+                >
+                  Popular
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="relative">
+            <div
+              onClick={() => setOpenMenu(openMenu === "pages" ? null : "pages")}
+            >
+              Pages
+            </div>
+
+            {openMenu === "pages" && (
+              <div className="absolute  z-50 bg-white text-[#acaeb0] mt-2 w-40 rounded shadow">
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/about")}
+                >
+                  About
+                </div>
+                <div
+                  className="p-2 hover:text-[#1354bd]"
+                  onClick={() => navigate("/contact")}
+                >
+                  Contact
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div onClick={() => setLoginOpen(true)}>Log In</div>
+        </div>
+        <Login
+          open={loginOpen}
+          setOpen={setLoginOpen}
+          openRegister={() => {
+            setLoginOpen(false);
+            setRegisterOpen(true);
+          }}
+        />
+        <Register
+          open={registerOpen}
+          setOpen={setRegisterOpen}
+          openLogin={() => {
+            setRegisterOpen(false);
+            setLoginOpen(true);
+          }}
+        />
+        {/* Shop By Categories</div>
         <div>Home</div>
         <div>Shop</div>
         <div>Products</div>

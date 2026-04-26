@@ -10,7 +10,8 @@ const ProductSchema = new mongoose.Schema({
     },
     productTypeSize:String,
     productName:String,
-    productPrice:Number
+    productPrice:Number,
+    productType:String
 
 })
 

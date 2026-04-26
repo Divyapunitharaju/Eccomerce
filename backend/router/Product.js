@@ -3,14 +3,16 @@ const Product = require("../modal/products");
 const router = express.Router();
 
 router.post("/addProducts", async (req, res) => {
-  const { images, productTypeSize, productName, productPrice } = req.body;
+  const { images,categoryId, productTypeSize, productName, productPrice , productType } = req.body;
 
   try {
     const product = new Product({
       images,
+      categoryId,
       productTypeSize,
       productName,
       productPrice,
+      productType
     });
     await product.save();
     await res.status(200).json("Product added successfully", product);
@@ -21,7 +23,7 @@ router.post("/addProducts", async (req, res) => {
 
 router.get("/products", async (req, res) => {
   try {
-    const product = await Product.find();
+    const product = await Product.find().populate("categoryId");
     res.status(200).json(product);
   } catch (err) {
     res.status(500).json({ message: "Server Error", error: err });

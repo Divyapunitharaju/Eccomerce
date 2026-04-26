@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const Category = require("../modal/category") 
-const categories = require("../router/SampleData");
+
 
 router.post("/categoryAdd", async (req, res) => {
   try {
